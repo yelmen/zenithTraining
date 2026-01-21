@@ -1,0 +1,15 @@
+@if (loaderService.loading()) {
+  <div>Loading Vehicle Details...</div>
+} @else if (!vehicle()?.id && !retryService.allowErrorRetry()) {
+  <div>Sorry, vehicle not found.</div>
+} @else if (retryService.allowErrorRetry()) {
+  <div>
+    <p>Sorry we encountered an error while loading vehicle details.</p>
+    <button (click)="onRetry()">Retry</button>
+  </div>
+} @else {
+  <h1>Vehicle {{ vehicle()?.make }} - {{ vehicle()?.model }}</h1>
+  <section class="vehicle-details">
+    <app-vehicle-card [vehicle]="vehicle()!"></app-vehicle-card>
+  </section>
+}

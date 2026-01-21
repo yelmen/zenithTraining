@@ -1,0 +1,43 @@
+<section class="search-input">
+  @if (!loaderService.loading() && !manufacturers().length) {
+    <div>Manufacturers could not be loaded.</div>
+  }
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Search vehicles</mat-label>
+    <input
+      type="text"
+      matInput
+      [formControl]="searchControl"
+      [matAutocomplete]="auto"
+      (input)="onInputChange()"
+      (keydown.enter)="onEnterKey()"
+    />
+    <mat-autocomplete
+      #auto="matAutocomplete"
+      (optionSelected)="onMakeSelected($event.option.value)"
+    >
+      @for (make of filteredManufacturers(); track make.name) {
+        <mat-option [value]="make.name">
+          {{ make.name }}
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+</section>
+
+<section>
+  <h1>New car search results</h1>
+  @if (loaderService.loading()) {
+    <div>Loading Vehicles...</div>
+  } @else if (retryService.allowErrorRetry()) {
+    <div class="error-state">
+      <p>Sorry we encountered an error.</p>
+      <button (click)="retry()">Retry</button>
+    </div>
+  } @else if (!vehicles().length) {
+    <div>Sorry, no vehicles found.</div>
+  } @else {
+    <app-vehicle-list [vehicles]="vehicles()!" />
+  }
+</section>

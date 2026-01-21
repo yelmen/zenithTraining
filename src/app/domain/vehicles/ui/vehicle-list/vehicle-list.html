@@ -1,0 +1,5 @@
+<div class="vehicles-list">
+  @for (vehicle of vehicles(); track vehicle.id) {
+    <app-vehicle-card (click)="goToVehicleDetails(vehicle.id)" [vehicle]="vehicle"></app-vehicle-card>
+  }
+</div>
